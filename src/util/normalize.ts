@@ -21,6 +21,9 @@ export function toNumber(value: unknown): number | undefined {
   }
 
   if (typeof value === "string") {
+    if (value.trim() === "") {
+      return undefined;
+    }
     const parsed = Number(value);
     return isNaN(parsed) ? undefined : parsed;
   }

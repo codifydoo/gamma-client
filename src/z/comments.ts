@@ -20,7 +20,7 @@ export const CommentProfileSchema = z.object({
   proxyWallet: z.string().nullable(),
   baseAddress: z.string().nullable(),
   profileImage: z.string().nullable(),
-  profileImageOptimized: ImageOptimizationSchema,
+  profileImageOptimized: ImageOptimizationSchema.nullable(),
   positions: z.array(CommentPositionSchema),
 });
 
