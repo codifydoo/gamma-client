@@ -1,17 +1,9 @@
 import { z } from 'zod';
+import { ImageOptimizationSchema } from './common.js';
 
 /**
  * Series endpoint Zod schemas for Polymarket Gamma API
  */
-
-export const ImageOptimizationSchema = z.object({
-  id: z.string(),
-  url: z.string(),
-  width: z.number(),
-  height: z.number(),
-  format: z.string(),
-  quality: z.number(),
-});
 
 export const ListSeriesRequestSchema = z.object({
   limit: z.number().optional(),

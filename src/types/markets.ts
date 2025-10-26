@@ -3,25 +3,11 @@
  */
 
 import type { Tag } from './tags.js';
+import type { ImageOptimization, Chat } from './common.js';
 
-export interface ImageOptimization {
-  id: string;
-  url: string;
-  width: number;
-  height: number;
-  format: string;
-  quality: number;
-}
+export type { Tag };
 
-export interface Chat {
-  id: string;
-  channelId: string | null;
-  channelName: string | null;
-  channelImage: string | null;
-  live: boolean | null;
-  startTime: string | null;
-  endTime: string | null;
-}
+
 
 export interface ListMarketsRequest {
   limit?: number;

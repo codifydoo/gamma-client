@@ -2,7 +2,10 @@
  * Events endpoint types for Polymarket Gamma API
  */
 
-import type { Tag } from './tags.js';
+import type { Chat } from './common.js';
+
+// Import common types but don't re-export to avoid conflicts
+// Users should import from './common.js' directly
 
 export interface ListEventsRequest {
   limit?: number;
@@ -23,25 +26,6 @@ export interface ListEventsRequest {
   createdAt?: string;
   updatedAt?: string;
   commentsEnabled?: boolean;
-}
-
-export interface ImageOptimization {
-  id: string;
-  url: string;
-  width: number;
-  height: number;
-  format: string;
-  quality: number;
-}
-
-export interface Chat {
-  id: string;
-  channelId: string | null;
-  channelName: string | null;
-  channelImage: string | null;
-  live: boolean | null;
-  startTime: string | null;
-  endTime: string | null;
 }
 
 export interface Event {

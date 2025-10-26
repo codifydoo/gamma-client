@@ -1,21 +1,9 @@
 import { z } from 'zod';
+import { ImageOptimizationSchema } from './common.js';
 
 /**
  * Comments endpoint Zod schemas for Polymarket Gamma API
  */
-
-export const ImageOptimizationSchema = z.object({
-  id: z.string(),
-  imageUrlSource: z.string().nullable(),
-  imageUrlOptimized: z.string().nullable(),
-  imageSizeKbSource: z.number().nullable(),
-  imageSizeKbOptimized: z.number().nullable(),
-  imageOptimizedComplete: z.boolean().nullable(),
-  imageOptimizedLastUpdated: z.string().nullable(),
-  relID: z.number().nullable(),
-  field: z.string().nullable(),
-  relname: z.string().nullable(),
-});
 
 export const CommentPositionSchema = z.object({
   tokenId: z.string().nullable(),

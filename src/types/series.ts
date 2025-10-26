@@ -2,14 +2,8 @@
  * Series endpoint types for Polymarket Gamma API
  */
 
-export interface ImageOptimization {
-  id: string;
-  url: string;
-  width: number;
-  height: number;
-  format: string;
-  quality: number;
-}
+import type { ImageOptimization } from './common.js';
+
 
 export interface ListSeriesRequest {
   limit?: number;

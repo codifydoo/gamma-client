@@ -2,18 +2,8 @@
  * Comments endpoint types for Polymarket Gamma API
  */
 
-export interface ImageOptimization {
-  id: string;
-  imageUrlSource: string | null;
-  imageUrlOptimized: string | null;
-  imageSizeKbSource: number | null;
-  imageSizeKbOptimized: number | null;
-  imageOptimizedComplete: boolean | null;
-  imageOptimizedLastUpdated: string | null;
-  relID: number | null;
-  field: string | null;
-  relname: string | null;
-}
+import type { ImageOptimization } from './common.js';
+
 
 export interface CommentPosition {
   tokenId: string | null;
