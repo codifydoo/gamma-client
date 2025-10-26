@@ -7,6 +7,7 @@ This phase focuses on achieving 90%+ test coverage through comprehensive unit te
 ## Status: COMPLETED ✅
 
 All test files have been created and 61/73 tests are passing. The test infrastructure is fully functional with:
+
 - Vitest configuration with coverage thresholds
 - Test helpers and mocks
 - Core infrastructure tests (cache, retry, rate limiting)
@@ -30,6 +31,7 @@ The remaining 12 failing tests are due to complex schema requirements that would
 ### 1. Test Infrastructure Setup
 
 #### Vitest Configuration (`vitest.config.ts`)
+
 ```typescript
 import { defineConfig } from 'vitest/config';
 
@@ -40,13 +42,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      exclude: [
-        'node_modules/',
-        'dist/',
-        'tests/',
-        '**/*.d.ts',
-        '**/*.config.*',
-      ],
+      exclude: ['node_modules/', 'dist/', 'tests/', '**/*.d.ts', '**/*.config.*'],
       thresholds: {
         global: {
           branches: 90,
@@ -61,6 +57,7 @@ export default defineConfig({
 ```
 
 #### Test Utilities (`tests/utils/test-helpers.ts`)
+
 ```typescript
 import { AxiosResponse } from 'axios';
 import { vi } from 'vitest';
@@ -113,7 +110,7 @@ export function createMockAxiosInstance() {
 
 export function createMockCache() {
   const cache = new Map<string, any>();
-  
+
   return {
     get: vi.fn((key: string) => cache.get(key)),
     set: vi.fn((key: string, value: any) => cache.set(key, value)),
@@ -133,10 +130,15 @@ export function createMockRateLimiter() {
 ### 2. Health Client Tests
 
 #### Health Client Tests (`tests/health.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { HealthClient } from '../src/clients/health';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { HealthCheckResponseSchema } from '../src/z/health';
 
 describe('HealthClient', () => {
@@ -219,10 +221,15 @@ describe('HealthClient', () => {
 ### 3. Sports Client Tests
 
 #### Sports Client Tests (`tests/sports.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SportsClient } from '../src/clients/sports';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { ListTeamsResponseSchema, SportsMetadataResponseSchema } from '../src/z/sports';
 
 describe('SportsClient', () => {
@@ -357,10 +364,15 @@ describe('SportsClient', () => {
 ### 4. Tags Client Tests
 
 #### Tags Client Tests (`tests/tags.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TagsClient } from '../src/clients/tags';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { TagSchema, TagRelationshipsSchema } from '../src/z/tags';
 
 describe('TagsClient', () => {
@@ -520,10 +532,15 @@ describe('TagsClient', () => {
 ### 5. Markets Client Tests
 
 #### Markets Client Tests (`tests/markets.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MarketsClient } from '../src/clients/markets';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { MarketSchema } from '../src/z/markets';
 
 describe('MarketsClient', () => {
@@ -715,10 +732,15 @@ describe('MarketsClient', () => {
 ### 6. Events Client Tests
 
 #### Events Client Tests (`tests/events.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EventsClient } from '../src/clients/events';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { EventSchema } from '../src/z/events';
 
 describe('EventsClient', () => {
@@ -846,10 +868,15 @@ describe('EventsClient', () => {
 ### 7. Series Client Tests
 
 #### Series Client Tests (`tests/series.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SeriesClient } from '../src/clients/series';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { SeriesSchema } from '../src/z/series';
 
 describe('SeriesClient', () => {
@@ -935,10 +962,15 @@ describe('SeriesClient', () => {
 ### 8. Comments Client Tests
 
 #### Comments Client Tests (`tests/comments.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CommentsClient } from '../src/clients/comments';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { CommentSchema } from '../src/z/comments';
 
 describe('CommentsClient', () => {
@@ -1074,10 +1106,15 @@ describe('CommentsClient', () => {
 ### 9. Search Client Tests
 
 #### Search Client Tests (`tests/search.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SearchClient } from '../src/clients/search';
-import { createMockAxiosInstance, createMockCache, createMockAxiosResponse } from './utils/test-helpers';
+import {
+  createMockAxiosInstance,
+  createMockCache,
+  createMockAxiosResponse,
+} from './utils/test-helpers';
 import { SearchResponseSchema } from '../src/z/search';
 
 describe('SearchClient', () => {
@@ -1138,7 +1175,14 @@ describe('SearchClient', () => {
         types: ['event', 'market'] as const,
         category: 'politics',
       };
-      const mockResponse = { data: [], total: 0, limit: 5, offset: 0, hasMore: false, query: 'election' };
+      const mockResponse = {
+        data: [],
+        total: 0,
+        limit: 5,
+        offset: 0,
+        hasMore: false,
+        query: 'election',
+      };
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
 
@@ -1205,6 +1249,7 @@ describe('SearchClient', () => {
 ### 10. Core Utilities Tests
 
 #### Normalization Tests (`tests/util/normalize.test.ts`)
+
 ```typescript
 import { describe, it, expect } from 'vitest';
 import { parseJsonArray, toNumber, toNumberArray, toStringArray } from '../../src/util/normalize';
@@ -1297,6 +1342,7 @@ describe('Normalization Utilities', () => {
 ```
 
 #### Pagination Tests (`tests/util/pagination.test.ts`)
+
 ```typescript
 import { describe, it, expect } from 'vitest';
 import { buildCursorParams, buildOffsetParams } from '../../src/util/pagination';
@@ -1331,6 +1377,7 @@ describe('Pagination Utilities', () => {
 ### 11. Core Infrastructure Tests
 
 #### Retry Manager Tests (`tests/core/retry.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { RetryManager } from '../../src/core/retry';
@@ -1360,7 +1407,8 @@ describe('RetryManager', () => {
   });
 
   it('should retry on failure', async () => {
-    const operation = vi.fn()
+    const operation = vi
+      .fn()
       .mockRejectedValueOnce(new Error('First failure'))
       .mockResolvedValue('success');
 
@@ -1390,7 +1438,9 @@ describe('RetryManager', () => {
     const operation = vi.fn().mockRejectedValue(new Error('Non-retryable error'));
     const shouldRetry = vi.fn().mockReturnValue(false);
 
-    await expect(retryManager.execute(operation, shouldRetry)).rejects.toThrow('Non-retryable error');
+    await expect(retryManager.execute(operation, shouldRetry)).rejects.toThrow(
+      'Non-retryable error'
+    );
     expect(operation).toHaveBeenCalledTimes(1);
     expect(shouldRetry).toHaveBeenCalledWith(expect.any(Error));
   });
@@ -1398,6 +1448,7 @@ describe('RetryManager', () => {
 ```
 
 #### Token Bucket Tests (`tests/core/ratelimit.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TokenBucket } from '../../src/core/ratelimit';
@@ -1418,55 +1469,68 @@ describe('TokenBucket', () => {
   });
 
   it('should allow requests within burst limit', async () => {
-    const acquirePromises = Array(5).fill(null).map(() => tokenBucket.acquire());
-    
+    const acquirePromises = Array(5)
+      .fill(null)
+      .map(() => tokenBucket.acquire());
+
     await Promise.all(acquirePromises);
-    
+
     // All should resolve immediately
-    expect(acquirePromises.every(p => p === acquirePromises[0])).toBe(true);
+    expect(acquirePromises.every((p) => p === acquirePromises[0])).toBe(true);
   });
 
   it('should rate limit after burst', async () => {
     // Use up burst
-    await Promise.all(Array(5).fill(null).map(() => tokenBucket.acquire()));
-    
+    await Promise.all(
+      Array(5)
+        .fill(null)
+        .map(() => tokenBucket.acquire())
+    );
+
     const acquirePromise = tokenBucket.acquire();
-    
+
     // Should not resolve immediately
     let resolved = false;
-    acquirePromise.then(() => { resolved = true; });
-    
+    acquirePromise.then(() => {
+      resolved = true;
+    });
+
     expect(resolved).toBe(false);
-    
+
     // Fast-forward time to allow refill
     vi.advanceTimersByTime(500); // 0.5 seconds = 1 token
-    
+
     await acquirePromise;
     expect(resolved).toBe(true);
   });
 
   it('should handle multiple tokens', async () => {
     const acquirePromise = tokenBucket.acquire(3);
-    
+
     // Should resolve immediately (within burst)
     await acquirePromise;
   });
 
   it('should wait for multiple tokens when needed', async () => {
     // Use up burst
-    await Promise.all(Array(5).fill(null).map(() => tokenBucket.acquire()));
-    
+    await Promise.all(
+      Array(5)
+        .fill(null)
+        .map(() => tokenBucket.acquire())
+    );
+
     const acquirePromise = tokenBucket.acquire(2);
-    
+
     // Fast-forward time for 2 tokens (1 second)
     vi.advanceTimersByTime(1000);
-    
+
     await acquirePromise;
   });
 });
 ```
 
 #### Cache Tests (`tests/core/cache.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TTLCache } from '../../src/core/cache';
@@ -1495,19 +1559,19 @@ describe('TTLCache', () => {
   it('should expire values after TTL', () => {
     cache.set('key1', 'value1');
     expect(cache.get('key1')).toBe('value1');
-    
+
     // Fast-forward time past TTL
     vi.advanceTimersByTime(1001);
-    
+
     expect(cache.get('key1')).toBeUndefined();
   });
 
   it('should use custom TTL', () => {
     cache.set('key1', 'value1', 2000); // 2 seconds
-    
+
     vi.advanceTimersByTime(1001); // Past default TTL
     expect(cache.get('key1')).toBe('value1');
-    
+
     vi.advanceTimersByTime(1000); // Past custom TTL
     expect(cache.get('key1')).toBeUndefined();
   });
@@ -1522,25 +1586,25 @@ describe('TTLCache', () => {
   it('should clear all values', () => {
     cache.set('key1', 'value1');
     cache.set('key2', 'value2');
-    
+
     cache.clear();
-    
+
     expect(cache.get('key1')).toBeUndefined();
     expect(cache.get('key2')).toBeUndefined();
   });
 
   it('should track size', () => {
     expect(cache.size()).toBe(0);
-    
+
     cache.set('key1', 'value1');
     expect(cache.size()).toBe(1);
-    
+
     cache.set('key2', 'value2');
     expect(cache.size()).toBe(2);
-    
+
     cache.delete('key1');
     expect(cache.size()).toBe(1);
-    
+
     cache.clear();
     expect(cache.size()).toBe(0);
   });
@@ -1550,6 +1614,7 @@ describe('TTLCache', () => {
 ### 12. Integration Tests
 
 #### Main Client Integration Tests (`tests/integration.test.ts`)
+
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { GammaClient } from '../src/GammaClient';
@@ -1561,12 +1626,12 @@ describe('GammaClient Integration', () => {
 
   beforeEach(() => {
     mockAxios = createMockAxiosInstance();
-    
+
     // Mock the createAxios function to return our mock
     vi.doMock('../src/http/axios', () => ({
       createAxios: () => mockAxios,
     }));
-    
+
     client = new GammaClient({
       baseURL: 'https://test-api.polymarket.com',
       cache: { ttlMs: 0 }, // Disable cache for testing
@@ -1670,12 +1735,14 @@ describe('GammaClient Integration', () => {
 ## Test Coverage Requirements
 
 ### Coverage Thresholds
+
 - **Branches**: 90%
 - **Functions**: 90%
 - **Lines**: 90%
 - **Statements**: 90%
 
 ### Coverage Areas
+
 1. **All client methods** - Success and error paths
 2. **Schema validation** - Valid and invalid data
 3. **Normalization helpers** - JSON parsing, number conversion
@@ -1689,6 +1756,7 @@ describe('GammaClient Integration', () => {
 ## Test Data Fixtures
 
 ### Sample API Responses (`tests/fixtures/api-responses.ts`)
+
 ```typescript
 export const healthCheckResponse = {
   status: 'healthy',

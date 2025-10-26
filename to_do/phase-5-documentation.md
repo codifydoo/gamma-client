@@ -2321,25 +2321,25 @@ If you're still experiencing issues:
 
 ## Deliverables Checklist
 
-- [ ] `README.md` - Comprehensive main documentation
-- [ ] `src/clients/health.ts` - JSDoc comments for health client
-- [ ] `src/clients/sports.ts` - JSDoc comments for sports client
-- [ ] `src/clients/tags.ts` - JSDoc comments for tags client
-- [ ] `src/clients/events.ts` - JSDoc comments for events client
-- [ ] `src/clients/markets.ts` - JSDoc comments for markets client
-- [ ] `src/clients/series.ts` - JSDoc comments for series client
-- [ ] `src/clients/comments.ts` - JSDoc comments for comments client
-- [ ] `src/clients/search.ts` - JSDoc comments for search client
-- [ ] `examples/basic-usage.ts` - Basic usage example
-- [ ] `examples/pagination.ts` - Pagination example
-- [ ] `examples/search.ts` - Search functionality example
-- [ ] `examples/events-tags.ts` - Events and tags example
-- [ ] `examples/rate-limiting.ts` - Rate limiting example
-- [ ] `docs/api-reference.md` - API reference documentation
-- [ ] `docs/troubleshooting.md` - Troubleshooting guide
-- [ ] All examples are runnable with `tsx`
-- [ ] JSDoc comments provide comprehensive method documentation
-- [ ] Examples demonstrate real-world usage patterns
+- [x] `README.md` - Comprehensive main documentation
+- [x] `src/clients/health.ts` - JSDoc comments for health client
+- [x] `src/clients/sports.ts` - JSDoc comments for sports client
+- [x] `src/clients/tags.ts` - JSDoc comments for tags client
+- [x] `src/clients/events.ts` - JSDoc comments for events client
+- [x] `src/clients/markets.ts` - JSDoc comments for markets client
+- [x] `src/clients/series.ts` - JSDoc comments for series client
+- [x] `src/clients/comments.ts` - JSDoc comments for comments client
+- [x] `src/clients/search.ts` - JSDoc comments for search client
+- [x] `examples/basic-usage.ts` - Basic usage example
+- [x] `examples/pagination.ts` - Pagination example
+- [x] `examples/search.ts` - Search functionality example
+- [x] `examples/events-tags.ts` - Events and tags example
+- [x] `examples/rate-limiting.ts` - Rate limiting example
+- [x] `docs/api-reference.md` - API reference documentation
+- [x] `docs/troubleshooting.md` - Troubleshooting guide
+- [x] All examples are runnable with `tsx`
+- [x] JSDoc comments provide comprehensive method documentation
+- [x] Examples demonstrate real-world usage patterns
 
 ## Dependencies
 

@@ -10,9 +10,36 @@ export class MarketsClient {
   constructor(private readonly http: AxiosInstance) {}
 
   /**
-   * List all markets with optional filtering
-   * @param params - Query parameters for filtering markets
-   * @returns Promise<ListMarketsResponse> - List of markets
+   * List all markets with optional filtering and pagination.
+   * 
+   * This endpoint returns a paginated list of markets with optional filtering
+   * by active status, event ID, category, and tags. The response includes
+   * normalized data with JSON-encoded arrays automatically parsed.
+   * 
+   * @example
+   * ```typescript
+   * // Get active markets
+   * const markets = await client.markets.list({ active: true, limit: 10 });
+   * 
+   * // Get markets for a specific event
+   * const eventMarkets = await client.markets.list({ eventId: '123' });
+   * 
+   * // Get markets with specific tags
+   * const taggedMarkets = await client.markets.list({ tags: ['politics', 'elections'] });
+   * ```
+   * 
+   * @param params - Optional query parameters for filtering and pagination
+   * @param params.limit - Number of markets to return (default: 10)
+   * @param params.offset - Number of markets to skip (default: 0)
+   * @param params.active - Filter by active status (true/false)
+   * @param params.eventId - Filter by event ID
+   * @param params.category - Filter by category
+   * @param params.tags - Filter by tags (array of tag IDs or slugs)
+   * 
+   * @returns Promise<ListMarketsResponse> - Paginated list of markets with normalized data
+   * @throws {Error} When the API request fails or returns invalid data
+   * 
+   * @see {@link https://docs.polymarket.com/api-reference/markets/list-markets} - API Documentation
    */
   async list(params?: ListMarketsRequest): Promise<ListMarketsResponse> {
     const validatedParams = params ? ListMarketsRequestSchema.parse(params) : {};
@@ -37,9 +64,26 @@ export class MarketsClient {
   }
 
   /**
-   * Get a market by its ID
+   * Get a market by its unique identifier.
+   * 
+   * This endpoint returns detailed information about a specific market,
+   * including normalized outcomes, prices, and token IDs. JSON-encoded
+   * arrays are automatically parsed for easier consumption.
+   * 
+   * @example
+   * ```typescript
+   * const market = await client.markets.getById('123');
+   * console.log('Market Title:', market.title);
+   * console.log('Outcomes:', market.outcomes); // ['Yes', 'No'] - automatically parsed
+   * console.log('Prices:', market.outcomePrices); // [0.6, 0.4] - automatically parsed
+   * console.log('Volume:', market.volume);
+   * ```
+   * 
    * @param id - Market ID
-   * @returns Promise<Market> - Market data
+   * @returns Promise<Market> - Market data with normalized arrays
+   * @throws {Error} When the market is not found or the API request fails
+   * 
+   * @see {@link https://docs.polymarket.com/api-reference/markets/get-market-by-id} - API Documentation
    */
   async getById(id: string): Promise<Market> {
     try {
@@ -57,9 +101,25 @@ export class MarketsClient {
   }
 
   /**
-   * Get tags for a market
+   * Get tags associated with a specific market.
+   * 
+   * This endpoint returns all tags that are associated with the specified market,
+   * useful for categorization and filtering.
+   * 
+   * @example
+   * ```typescript
+   * const tags = await client.markets.getTags('123');
+   * console.log('Market Tags:', tags.map(tag => tag.name));
+   * 
+   * // Find category-specific tags
+   * const politicsTags = tags.filter(tag => tag.category === 'politics');
+   * ```
+   * 
    * @param marketId - Market ID
-   * @returns Promise<Tag[]> - Market tags
+   * @returns Promise<Tag[]> - Array of tags associated with the market
+   * @throws {Error} When the market is not found or the API request fails
+   * 
+   * @see {@link https://docs.polymarket.com/api-reference/markets/get-market-tags-by-id} - API Documentation
    */
   async getTags(marketId: string): Promise<Tag[]> {
     try {
@@ -76,9 +136,25 @@ export class MarketsClient {
   }
 
   /**
-   * Get a market by its slug
-   * @param slug - Market slug
-   * @returns Promise<Market> - Market data
+   * Get a market by its human-readable slug.
+   * 
+   * This endpoint returns detailed information about a market using its
+   * slug instead of the numeric ID. JSON-encoded arrays are automatically
+   * parsed for easier consumption.
+   * 
+   * @example
+   * ```typescript
+   * const market = await client.markets.getBySlug('bitcoin-up-or-down-oct-2');
+   * console.log('Market:', market.title);
+   * console.log('Outcomes:', market.outcomes); // ['Yes', 'No'] - automatically parsed
+   * console.log('Prices:', market.outcomePrices); // [0.6, 0.4] - automatically parsed
+   * ```
+   * 
+   * @param slug - Market slug (human-readable identifier)
+   * @returns Promise<Market> - Market data with normalized arrays
+   * @throws {Error} When the market is not found or the API request fails
+   * 
+   * @see {@link https://docs.polymarket.com/api-reference/markets/get-market-by-slug} - API Documentation
    */
   async getBySlug(slug: string): Promise<Market> {
     try {

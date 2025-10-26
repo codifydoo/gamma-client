@@ -8,8 +8,22 @@ export class HealthClient {
   ) {}
 
   /**
-   * Check the health status of the Gamma API
-   * @returns Promise<HealthCheckResponse> - Health check response
+   * Check the health status of the Gamma API.
+   * 
+   * This endpoint returns the current status of the API, including uptime,
+   * version information, and timestamp of the last health check.
+   * 
+   * @example
+   * ```typescript
+   * const health = await client.health.check();
+   * console.log('API Status:', health.status);
+   * console.log('Uptime:', health.uptime);
+   * ```
+   * 
+   * @returns Promise<HealthCheckResponse> - Health check response containing status, timestamp, version, and uptime
+   * @throws {Error} When the API request fails or returns invalid data
+   * 
+   * @see {@link https://docs.polymarket.com/api-reference/health/health-check} - API Documentation
    */
   async check(): Promise<HealthCheckResponse> {
     try {
