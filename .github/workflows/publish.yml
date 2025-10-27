@@ -3,8 +3,8 @@ name: Publish to GitHub Packages
 on:
   push:
     tags:
-      - 'v*'  # Triggers on version tags like v1.0.0, v1.0.1, etc.
-  workflow_dispatch:  # Allows manual triggering
+      - "v*" # Triggers on version tags like v1.0.0, v1.0.1, etc.
+  workflow_dispatch: # Allows manual triggering
 
 jobs:
   publish:
@@ -12,26 +12,26 @@ jobs:
     permissions:
       contents: read
       packages: write
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@codifydoo'
-          
+          node-version: "18"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@codifydoo"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: latest
-          
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        
+
       - name: Run validation checks
         run: |
           pnpm run build
@@ -39,7 +39,7 @@ jobs:
           pnpm run typecheck
           pnpm run lint
           pnpm run verify-build
-          
+
       - name: Extract version from tag
         id: version
         run: |
@@ -52,16 +52,16 @@ jobs:
             echo "version=0.0.0" >> $GITHUB_OUTPUT
             echo "tag=manual" >> $GITHUB_OUTPUT
           fi
-          
+
       - name: Update package.json version
         run: |
           pnpm version ${{ steps.version.outputs.version }} --no-git-tag-version
-          
+
       - name: Publish to GitHub Packages
         run: pnpm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/create-release@v1
@@ -72,28 +72,28 @@ jobs:
           release_name: Release ${{ steps.version.outputs.version }}
           body: |
             ## Changes in v${{ steps.version.outputs.version }}
-            
+
             This release includes:
             - TypeScript client library for Polymarket Gamma API
             - Full type safety with Zod validation
             - Comprehensive test coverage
             - Built-in rate limiting and caching
-            
+
             ## Installation
-            
+
             ```bash
             npm install @codifydoo/gamma-client
             ```
-            
+
             ## Usage
-            
+
             ```typescript
             import { GammaClient } from '@codifydoo/gamma-client';
-            
+
             const client = new GammaClient({
               baseURL: 'https://gamma-api.polymarket.com'
             });
-            
+
             const events = await client.events.list();
             ```
           draft: false
