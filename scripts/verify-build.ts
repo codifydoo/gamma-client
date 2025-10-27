@@ -60,7 +60,7 @@ async function verifyBuild() {
     process.exit(1);
   }
   
-  // Check for any types
+  // Check for any types (but allow unknown types)
   if (typesContent.includes(': any')) {
     console.error('❌ Type definitions contain "any" types');
     process.exit(1);

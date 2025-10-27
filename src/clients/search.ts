@@ -62,7 +62,7 @@ export class SearchClient {
       const response = await this.http.get('/search', { params: queryParams });
       const validatedData = SearchResponseSchema.parse(response.data);
       
-            return validatedData;
+            return validatedData as SearchResponse;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to search for "${validatedParams.q}": ${error.message}`);

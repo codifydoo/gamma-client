@@ -53,7 +53,7 @@ export class EventsClient {
       const response = await this.http.get('/events', { params: queryParams });
       const validatedData = EventSchema.array().parse(response.data);
 
-      return validatedData;
+      return validatedData as Event[];
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to list events: ${error.message}`);
@@ -88,7 +88,7 @@ export class EventsClient {
       const response = await this.http.get(`/events/${id}`);
       const validatedData = EventSchema.parse(response.data);
 
-      return validatedData;
+      return validatedData as Event;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to get event by ID ${id}: ${error.message}`);
@@ -158,7 +158,7 @@ export class EventsClient {
       const response = await this.http.get(`/events/slug/${slug}`);
       const validatedData = EventSchema.parse(response.data);
 
-      return validatedData;
+      return validatedData as Event;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to get event by slug ${slug}: ${error.message}`);

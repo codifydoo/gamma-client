@@ -57,7 +57,7 @@ export class SeriesClient {
       const response = await this.http.get('/series', { params: queryParams });
       const validatedData = ListSeriesResponseSchema.parse(response.data);
       
-            return validatedData;
+            return validatedData as ListSeriesResponse;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to list series: ${error.message}`);
@@ -93,7 +93,7 @@ export class SeriesClient {
       const response = await this.http.get(`/series/${id}`);
       const validatedData = SeriesSchema.parse(response.data);
       
-            return validatedData;
+            return validatedData as Series;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to get series by ID ${id}: ${error.message}`);

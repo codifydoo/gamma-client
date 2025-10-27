@@ -44,9 +44,9 @@ export const GetEventTagsParamsSchema = z.object({
 });
 
 // Forward declarations for circular dependencies
-const MarketSchema = z.any(); // Will be defined in markets.ts
-const SeriesSchema = z.any(); // Will be defined in series.ts
-const TagSchema = z.any(); // Will be defined in tags.ts
+const MarketSchema = z.unknown();
+const SeriesSchema = z.unknown();
+const TagSchema = z.unknown();
 
 export const EventSchema = z.object({
   id: z.string(),

@@ -77,7 +77,7 @@ export const MarketsInformationBodySchema = z.object({
 });
 
 // Forward declarations for circular dependencies
-const EventSchema = z.any(); // Will be defined in events.ts
+const EventSchema = z.unknown();
 
 export const MarketSchema = z
   .object({
