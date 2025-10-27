@@ -1,7 +1,7 @@
 {
   "name": "@codifydoo/gamma-client",
   "version": "1.0.0",
-  "description": "TypeScript client library for Polymarket Gamma API",
+  "description": "TypeScript client library for Polymarket Gamma API (read-only market data)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,33 +12,57 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup",
+    "build:watch": "tsup --watch",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
+    "test:ui": "vitest --ui",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build && npm run test && npm run typecheck"
+    "format": "prettier --write src/**/*.ts",
+    "format:check": "prettier --check src/**/*.ts",
+    "verify-build": "tsx scripts/verify-build.ts",
+    "analyze-bundle": "tsx scripts/analyze-bundle.ts",
+    "verify-types": "tsx scripts/verify-types.ts",
+    "verify-api": "tsx scripts/verify-api.ts",
+    "validate-release": "tsx scripts/validate-release.ts",
+    "publish": "tsx scripts/publish.ts",
+    "release:dry-run": "npm run prepublishOnly && npm publish --dry-run",
+    "prepublishOnly": "npm run build && npm run test && npm run typecheck && npm run lint && npm run verify-build",
+    "release": "npm run prepublishOnly && npm publish"
   },
   "keywords": [
     "polymarket",
     "gamma",
     "api",
     "client",
-    "typescript"
+    "typescript",
+    "prediction-markets",
+    "trading",
+    "markets"
   ],
   "author": "CodifyDoo",
   "license": "MIT",
+  "homepage": "https://github.com/codifydoo/gamma-client#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codifydoo/gamma-client.git"
+    "url": "git+https://github.com/codifydoo/gamma-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codifydoo/gamma-client/issues"
   },
   "dependencies": {
     "axios": "^1.6.0",
     "zod": "^3.22.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.38.0",
@@ -52,5 +76,8 @@
     "tsx": "^4.0.0",
     "typescript": "^5.0.0",
     "vitest": "^1.6.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

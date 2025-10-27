@@ -20,7 +20,7 @@ export interface CommentProfile {
   proxyWallet: string | null;
   baseAddress: string | null;
   profileImage: string | null;
-  profileImageOptimized: ImageOptimization;
+  profileImageOptimized: ImageOptimization | null;
   positions: CommentPosition[];
 }
 
