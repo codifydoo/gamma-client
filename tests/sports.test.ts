@@ -28,6 +28,9 @@ describe('SportsClient', () => {
             updatedAt: '2024-01-01T00:00:00Z',
           },
         ],
+        total: 1,
+        limit: 10,
+        offset: 0,
       };
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
@@ -40,7 +43,12 @@ describe('SportsClient', () => {
 
     it('should handle query parameters', async () => {
       const params = { limit: 5, league: ['NBA'] };
-      const mockResponse = { data: [] };
+      const mockResponse = { 
+        data: [],
+        total: 0,
+        limit: 5,
+        offset: 0,
+      };
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
 
@@ -66,6 +74,9 @@ describe('SportsClient', () => {
             updatedAt: null,
           },
         ],
+        total: 1,
+        limit: 10,
+        offset: 0,
       };
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));

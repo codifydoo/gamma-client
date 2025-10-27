@@ -4,7 +4,7 @@ import { z } from 'zod';
  * Sports endpoint Zod schemas for Polymarket Gamma API
  */
 
-export const ListTeamsRequestSchema = z.object({
+export const ListTeamsParamsSchema = z.object({
   limit: z.number().optional(),
   offset: z.number().optional(),
   order: z.string().optional(),
@@ -14,23 +14,30 @@ export const ListTeamsRequestSchema = z.object({
   abbreviation: z.array(z.string()).optional(),
 });
 
+export const ListSportsMetadataParamsSchema = z.object({
+  // The `/sports` endpoint accepts no query parameters
+});
+
 export const TeamSchema = z.object({
   id: z.number(),
-  name: z.string().nullable(),
-  league: z.string().nullable(),
-  record: z.string().nullable(),
-  logo: z.string().nullable(),
-  abbreviation: z.string().nullable(),
-  alias: z.string().nullable(),
-  createdAt: z.string().nullable(),
-  updatedAt: z.string().nullable(),
+  name: z.string().nullable().optional(),
+  league: z.string().nullable().optional(),
+  record: z.string().nullable().optional(),
+  logo: z.string().nullable().optional(),
+  abbreviation: z.string().nullable().optional(),
+  alias: z.string().nullable().optional(),
+  createdAt: z.string().nullable().optional(),
+  updatedAt: z.string().nullable().optional(),
 });
+
+export const ListTeamsRequestSchema = ListTeamsParamsSchema;
 
 export const ListTeamsResponseSchema = z.object({
   data: z.array(TeamSchema),
+  total: z.number(),
+  limit: z.number(),
+  offset: z.number(),
 });
-
-export const SportsMetadataRequestSchema = z.object({});
 
 export const SportsMetadataSchema = z.object({
   sport: z.string(),

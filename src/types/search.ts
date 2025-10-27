@@ -2,133 +2,63 @@
  * Search endpoint types for Polymarket Gamma API
  */
 
-import type { Tag } from './tags.js';
-import type { ImageOptimization, Chat } from './common.js';
+import type { ImageOptimization } from './common.js';
+import type { Event } from './events.js';
 
-
-
-export interface SearchRequest {
+export interface PublicSearchParams {
+  /**
+   * The search string.  This parameter is required.
+   */
   q: string;
-  limit?: number;
-  offset?: number;
-  types?: ('market' | 'event' | 'profile' | 'tag')[];
-  category?: string;
-  tags?: string[];
+  cache?: boolean;
+  events_status?: string;
+  limit_per_type?: number;
+  page?: number;
+  events_tag?: string[];
+  keep_closed_markets?: number;
+  sort?: string;
+  ascending?: boolean;
+  search_tags?: boolean;
+  search_profiles?: boolean;
+  recurrence?: string;
+  exclude_tag_id?: number[];
+  optimized?: boolean;
 }
 
-export interface SearchMarket {
+/**
+ * Public profile object returned from profile endpoints.  Many fields
+ * are optional and may be omitted when not supplied by the server.
+ */
+export interface Profile {
   id: string;
-  ticker: string | null;
-  slug: string | null;
-  title: string | null;
-  subtitle: string | null;
-  description: string | null;
-  resolutionSource: string | null;
-  startDate: string | null;
-  creationDate: string | null;
-  endDate: string | null;
-  image: string | null;
-  icon: string | null;
-  headerImage: string | null;
-  active: boolean | null;
-  closed: boolean | null;
-  archived: boolean | null;
-  new: boolean | null;
-  featured: boolean | null;
-  restricted: boolean | null;
-  liquidity: number | null;
-  volume: number | null;
-  openInterest: number | null;
-  sortBy: string | null;
-  category: string | null;
-  subcategory: string | null;
-  isTemplate: boolean | null;
-  templateVariables: string | null;
-  published_at: string | null;
-  createdBy: string | null;
-  updatedBy: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-  commentsEnabled: boolean | null;
-  imageOptimized: ImageOptimization | null;
-  iconOptimized: ImageOptimization | null;
-  headerImageOptimized: ImageOptimization | null;
-  tags: Tag[];
-  commentCount: number | null;
-  chats: Chat[];
-  event: unknown | null; // Will be Event when imported
-  series: unknown | null; // Will be Series when imported
-  template: unknown | null; // Will be Template when imported
+  name?: string | null | undefined;
+  user?: number | null | undefined;
+  referral?: string | null | undefined;
+  createdBy?: number | null | undefined;
+  updatedBy?: number | null | undefined;
+  createdAt?: string | null | undefined;
+  updatedAt?: string | null | undefined;
+  utmSource?: string | null | undefined;
+  utmMedium?: string | null | undefined;
+  utmCampaign?: string | null | undefined;
+  utmContent?: string | null | undefined;
+  utmTerm?: string | null | undefined;
+  walletActivated?: boolean | null | undefined;
+  pseudonym?: string | null | undefined;
+  displayUsernamePublic?: boolean | null | undefined;
+  profileImage?: string | null | undefined;
+  bio?: string | null | undefined;
+  proxyWallet?: string | null | undefined;
+  profileImageOptimized?: ImageOptimization | undefined;
+  isCloseOnly?: boolean | null | undefined;
+  isCertReq?: boolean | null | undefined;
+  certReqDate?: string | null | undefined;
 }
 
-export interface SearchEvent {
-  id: string;
-  ticker: string | null;
-  slug: string | null;
-  title: string | null;
-  subtitle: string | null;
-  description: string | null;
-  resolutionSource: string | null;
-  startDate: string | null;
-  creationDate: string | null;
-  endDate: string | null;
-  image: string | null;
-  icon: string | null;
-  headerImage: string | null;
-  active: boolean | null;
-  closed: boolean | null;
-  archived: boolean | null;
-  new: boolean | null;
-  featured: boolean | null;
-  restricted: boolean | null;
-  liquidity: number | null;
-  volume: number | null;
-  openInterest: number | null;
-  sortBy: string | null;
-  category: string | null;
-  subcategory: string | null;
-  isTemplate: boolean | null;
-  templateVariables: string | null;
-  published_at: string | null;
-  createdBy: string | null;
-  updatedBy: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-  commentsEnabled: boolean | null;
-  imageOptimized: ImageOptimization | null;
-  iconOptimized: ImageOptimization | null;
-  headerImageOptimized: ImageOptimization | null;
-  tags: Tag[];
-  commentCount: number | null;
-  chats: Chat[];
-}
-
-export interface SearchProfile {
-  id: string;
-  name: string | null;
-  user: number | null;
-  referral: string | null;
-  createdBy: number | null;
-  updatedBy: number | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-  utmSource: string | null;
-  utmMedium: string | null;
-  utmCampaign: string | null;
-  utmContent: string | null;
-  utmTerm: string | null;
-  walletActivated: boolean | null;
-  pseudonym: string | null;
-  displayUsernamePublic: boolean | null;
-  profileImage: string | null;
-  bio: string | null;
-  proxyWallet: string | null;
-  profileImageOptimized: ImageOptimization;
-  isCloseOnly: boolean | null;
-  isCertReq: boolean | null;
-  certReqDate: string | null;
-}
-
+/**
+ * Tag object used in search results.  Includes an additional
+ * `event_count` field indicating how many events use the tag.
+ */
 export interface SearchTag {
   id: string;
   label: string;
@@ -136,10 +66,15 @@ export interface SearchTag {
   event_count: number;
 }
 
-export type SearchResult = SearchMarket | SearchEvent | SearchProfile | SearchTag;
+/**
+ * Search response encapsulating results across events, tags and profiles.
+ */
+export interface SearchRequest extends PublicSearchParams {}
 
 export interface SearchResponse {
-  data: SearchResult[];
+  events?: Event[] | null | undefined;
+  tags?: SearchTag[] | null | undefined;
+  profiles?: Profile[] | null | undefined;
   pagination: {
     hasMore: boolean;
     totalResults: number;

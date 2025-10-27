@@ -1,8 +1,8 @@
 import { AxiosInstance } from 'axios';
-import { Event, ListEventsRequest, ListEventsResponse } from '../types/events';
+import { Event, ListEventsParams } from '../types/events';
 import { Tag } from '../types/tags';
 import { buildOffsetParams } from '../util/pagination';
-import { EventSchema, ListEventsRequestSchema, ListEventsResponseSchema } from '../z/events';
+import { EventSchema, ListEventsParamsSchema } from '../z/events';
 import { TagSchema } from '../z/tags';
 
 export class EventsClient {
@@ -41,17 +41,17 @@ export class EventsClient {
    * @param params.startDate - Filter by start date (ISO 8601 format)
    * @param params.endDate - Filter by end date (ISO 8601 format)
    *
-   * @returns Promise<ListEventsResponse> - Paginated list of events
+   * @returns Promise<Event[]> - Array of events
    * @throws {Error} When the API request fails or returns invalid data
    *
    * @see {@link https://docs.polymarket.com/api-reference/events/list-events} - API Documentation
    */
-  async list(params?: ListEventsRequest): Promise<ListEventsResponse> {
-    const validatedParams = params ? ListEventsRequestSchema.parse(params) : {};
+  async list(params?: ListEventsParams): Promise<Event[]> {
+    const validatedParams = params ? ListEventsParamsSchema.parse(params) : {};
     const queryParams = buildOffsetParams(validatedParams);
     try {
       const response = await this.http.get('/events', { params: queryParams });
-      const validatedData = ListEventsResponseSchema.parse(response.data);
+      const validatedData = EventSchema.array().parse(response.data);
 
       return validatedData;
     } catch (error) {

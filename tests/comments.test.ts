@@ -13,7 +13,12 @@ describe('CommentsClient', () => {
 
   describe('list', () => {
     it('should return list of comments', async () => {
-      const mockResponse = { data: [] };
+      const mockResponse = { 
+        data: [],
+        total: 0,
+        limit: 10,
+        offset: 0,
+      };
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
       const result = await commentsClient.list();
       expect(result).toEqual(mockResponse);
@@ -66,7 +71,12 @@ describe('CommentsClient', () => {
 
   describe('getByUserAddress', () => {
     it('should return comments by user address', async () => {
-      const mockResponse = { data: [] };
+      const mockResponse = { 
+        data: [],
+        total: 0,
+        limit: 10,
+        offset: 0,
+      };
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
       const result = await commentsClient.getByUserAddress('0x123');
       expect(result).toEqual(mockResponse);

@@ -1,10 +1,11 @@
 import { z } from 'zod';
+import type { Tag } from '../types/tags.js';
 
 /**
  * Tags endpoint Zod schemas for Polymarket Gamma API
  */
 
-export const ListTagsRequestSchema = z.object({
+export const ListTagsParamsSchema = z.object({
   limit: z.number().optional(),
   offset: z.number().optional(),
   order: z.string().optional(),
@@ -13,90 +14,65 @@ export const ListTagsRequestSchema = z.object({
   is_carousel: z.boolean().optional(),
 });
 
-export const TagSchema: z.ZodType<Tag> = z.lazy(() => z.object({
-  id: z.string(),
-  label: z.string().nullable(),
-  slug: z.string().nullable(),
-  forceShow: z.boolean().nullable(),
-  publishedAt: z.string().nullable(),
-  createdBy: z.number().nullable(),
-  updatedBy: z.number().nullable(),
-  createdAt: z.string().nullable(),
-  updatedAt: z.string().nullable(),
-  forceHide: z.boolean().nullable(),
-  isCarousel: z.boolean().nullable(),
-}));
-
-export const ListTagsResponseSchema = z.object({
-  data: z.array(TagSchema),
-});
-
-export const GetTagByIdRequestSchema = z.object({
+export const GetTagByIdParamsSchema = z.object({
   id: z.number(),
   include_template: z.boolean().optional(),
 });
 
-export const GetTagByIdResponseSchema = z.object({
-  data: TagSchema,
-});
-
-export const GetTagBySlugRequestSchema = z.object({
+export const GetTagBySlugParamsSchema = z.object({
   slug: z.string(),
   include_template: z.boolean().optional(),
 });
 
-export const GetTagBySlugResponseSchema = z.object({
-  data: TagSchema,
-});
+export const TagStatusSchema = z.enum(['active', 'closed', 'all']);
 
-export const GetTagRelationshipsRequestSchema = z.object({
+export const GetRelatedTagsByIdParamsSchema = z.object({
   id: z.number(),
   omit_empty: z.boolean().optional(),
-  status: z.enum(['active', 'closed', 'all']).optional(),
+  status: TagStatusSchema.optional(),
 });
+
+export const GetRelatedTagsBySlugParamsSchema = z.object({
+  slug: z.string(),
+  omit_empty: z.boolean().optional(),
+  status: TagStatusSchema.optional(),
+});
+
+export const GetTagsRelatedToTagIdParamsSchema = z.object({
+  id: z.number(),
+  omit_empty: z.boolean().optional(),
+  status: TagStatusSchema.optional(),
+});
+
+export const GetTagsRelatedToTagSlugParamsSchema = z.object({
+  slug: z.string(),
+  omit_empty: z.boolean().optional(),
+  status: TagStatusSchema.optional(),
+});
+
+export const TagSchema: z.ZodType<Tag> = z.lazy(() => z.object({
+  id: z.string(),
+  label: z.string().nullable().optional(),
+  slug: z.string().nullable().optional(),
+  forceShow: z.boolean().nullable().optional(),
+  publishedAt: z.string().nullable().optional(),
+  createdBy: z.number().nullable().optional(),
+  updatedBy: z.number().nullable().optional(),
+  createdAt: z.string().nullable().optional(),
+  updatedAt: z.string().nullable().optional(),
+  forceHide: z.boolean().nullable().optional(),
+  isCarousel: z.boolean().nullable().optional(),
+}));
 
 export const RelatedTagSchema = z.object({
   id: z.string(),
-  tagID: z.number().nullable(),
-  relatedTagID: z.number().nullable(),
-  rank: z.number().nullable(),
+  tagID: z.number().nullable().optional(),
+  relatedTagID: z.number().nullable().optional(),
+  rank: z.number().nullable().optional(),
 });
 
-export const GetTagRelationshipsResponseSchema = z.object({
-  data: z.array(RelatedTagSchema),
-});
+export const GetTagRelationshipsByIdParamsSchema = GetRelatedTagsByIdParamsSchema;
 
-export const GetTagRelationshipsBySlugRequestSchema = z.object({
-  slug: z.string(),
-  omit_empty: z.boolean().optional(),
-  status: z.enum(['active', 'closed', 'all']).optional(),
-});
+export const GetTagRelationshipsRequestSchema = GetRelatedTagsByIdParamsSchema;
 
-export const GetTagRelationshipsBySlugResponseSchema = z.object({
-  data: z.array(RelatedTagSchema),
-});
-
-export const GetTagsRelatedToTagSlugRequestSchema = z.object({
-  slug: z.string(),
-  omit_empty: z.boolean().optional(),
-  status: z.enum(['active', 'closed', 'all']).optional(),
-});
-
-export const GetTagsRelatedToTagSlugResponseSchema = z.object({
-  data: z.array(TagSchema),
-});
-
-export const GetRelatedTagsRequestSchema = z.object({
-  id: z.string(),
-  limit: z.number().optional(),
-  offset: z.number().optional(),
-});
-
-export const GetRelatedTagsBySlugRequestSchema = z.object({
-  slug: z.string(),
-  limit: z.number().optional(),
-  offset: z.number().optional(),
-});
-
-// Import Tag type for the schema
-import type { Tag } from '../types/tags.js';
+export const GetRelatedTagsRequestSchema = GetRelatedTagsByIdParamsSchema;

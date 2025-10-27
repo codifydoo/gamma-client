@@ -13,9 +13,21 @@ describe('TagsClient', () => {
 
   describe('list', () => {
     it('should return list of tags', async () => {
-      const mockResponse = {
-        data: [],
-      };
+      const mockResponse = [
+        {
+          id: '1',
+          label: 'Politics',
+          slug: 'politics',
+          forceShow: null,
+          publishedAt: null,
+          createdBy: null,
+          updatedBy: null,
+          createdAt: null,
+          updatedAt: null,
+          forceHide: null,
+          isCarousel: null,
+        },
+      ];
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
 
@@ -27,7 +39,7 @@ describe('TagsClient', () => {
 
     it('should handle query parameters', async () => {
       const params = { limit: 5, offset: 10 };
-      const mockResponse = { data: [] };
+      const mockResponse = [];
 
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
 

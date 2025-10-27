@@ -4,82 +4,95 @@
 
 import type { ImageOptimization } from './common.js';
 
-
-export interface CommentPosition {
-  tokenId: string | null;
-  positionSize: string | null;
-}
-
-export interface CommentProfile {
-  name: string | null;
-  pseudonym: string | null;
-  displayUsernamePublic: boolean | null;
-  bio: string | null;
-  isMod: boolean | null;
-  isCreator: boolean | null;
-  proxyWallet: string | null;
-  baseAddress: string | null;
-  profileImage: string | null;
-  profileImageOptimized: ImageOptimization | null;
-  positions: CommentPosition[];
-}
-
-export interface Reaction {
-  id: string;
-  commentID: number | null;
-  reactionType: string | null;
-  icon: string | null;
-  userAddress: string | null;
-  createdAt: string | null;
-  profile: CommentProfile;
-}
-
-export interface Comment {
-  id: string;
-  body: string | null;
-  parentEntityType: string | null;
-  parentEntityID: number | null;
-  parentCommentID: string | null;
-  userAddress: string | null;
-  replyAddress: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-  profile: CommentProfile;
-  reactions: Reaction[];
-  reportCount: number | null;
-  reactionCount: number | null;
-}
-
-export interface ListCommentsRequest {
+export interface ListCommentsParams {
   limit?: number;
   offset?: number;
-  parent_entity_type?: string;
+  order?: string;
+  ascending?: boolean;
+  parent_entity_type?: 'Event' | 'Series' | 'market';
   parent_entity_id?: number;
-  parent_comment_id?: string;
-  user_address?: string;
-  reply_address?: string;
-  created_at?: string;
-  updated_at?: string;
+  get_positions?: boolean;
+  holders_only?: boolean;
 }
+
+export interface GetCommentsByIdParams {
+  id: number;
+  get_positions?: boolean;
+}
+
+export interface GetCommentsByUserAddressParams {
+  user_address: string;
+  limit?: number;
+  offset?: number;
+  order?: string;
+  ascending?: boolean;
+}
+
+export interface ListCommentsRequest extends ListCommentsParams {}
 
 export interface ListCommentsResponse {
   data: Comment[];
+  total: number;
+  limit: number;
+  offset: number;
 }
 
-export interface GetCommentByIdRequest {
+/**
+ * Holds a user's position for a specific token within the comment context.
+ */
+export interface CommentPosition {
+  tokenId?: string | null | undefined;
+  positionSize?: string | null | undefined;
+}
+
+/**
+ * Minimal profile information returned within a comment.  Includes
+ * profile image optimisation and any associated positions.
+ */
+export interface CommentProfile {
+  name?: string | null | undefined;
+  pseudonym?: string | null | undefined;
+  displayUsernamePublic?: boolean | null | undefined;
+  bio?: string | null | undefined;
+  isMod?: boolean | null | undefined;
+  isCreator?: boolean | null | undefined;
+  proxyWallet?: string | null | undefined;
+  baseAddress?: string | null | undefined;
+  profileImage?: string | null | undefined;
+  profileImageOptimized?: ImageOptimization | undefined;
+  positions?: CommentPosition[] | undefined;
+}
+
+/**
+ * Reaction attached to a comment.  Reactions may include an associated
+ * profile for the reacting user when available.
+ */
+export interface Reaction {
   id: string;
+  commentID?: number | null | undefined;
+  reactionType?: string | null | undefined;
+  icon?: string | null | undefined;
+  userAddress?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  profile?: CommentProfile | undefined;
 }
 
-export interface GetCommentByIdResponse {
-  data: Comment;
-}
-
-export interface GetCommentsByUserRequest {
-  address: string;
-  limit?: number;
-  offset?: number;
-}
-
-export interface GetCommentsByUserResponse {
-  data: Comment[];
+/**
+ * A comment on an event, series or market.  Comments include the
+ * associated commenter profile and any reactions.
+ */
+export interface Comment {
+  id: string;
+  body?: string | null | undefined;
+  parentEntityType?: string | null | undefined;
+  parentEntityID?: number | null | undefined;
+  parentCommentID?: string | null | undefined;
+  userAddress?: string | null | undefined;
+  replyAddress?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  updatedAt?: string | null | undefined;
+  profile: CommentProfile;
+  reactions: Reaction[];
+  reportCount?: number | null | undefined;
+  reactionCount?: number | null | undefined;
 }

@@ -19,7 +19,7 @@
   "scripts": {
     "build": "tsup",
     "build:watch": "tsup --watch",
-    "test": "vitest",
+    "test": "vitest run",
     "test:coverage": "vitest --coverage",
     "test:ui": "vitest --ui",
     "lint": "eslint src/**/*.ts",

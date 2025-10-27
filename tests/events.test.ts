@@ -13,7 +13,7 @@ describe('EventsClient', () => {
 
   describe('list', () => {
     it('should return list of events', async () => {
-      const mockResponse = { data: [] };
+      const mockResponse = [];
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
       const result = await eventsClient.list();
       expect(result).toEqual(mockResponse);
@@ -21,7 +21,7 @@ describe('EventsClient', () => {
 
     it('should handle query parameters', async () => {
       const params = { limit: 5, active: true };
-      const mockResponse = { data: [] };
+      const mockResponse = [];
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
       await eventsClient.list(params);
       expect(mockAxios.get).toHaveBeenCalledWith('/events', {

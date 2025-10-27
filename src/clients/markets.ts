@@ -1,9 +1,9 @@
 import { AxiosInstance } from 'axios';
-import { ListMarketsRequest, ListMarketsResponse, Market } from '../types/markets';
+import { ListMarketsParams, Market } from '../types/markets';
 import { Tag } from '../types/tags';
 import { parseJsonArray, toNumberArray } from '../util/normalize';
 import { buildOffsetParams } from '../util/pagination';
-import { ListMarketsRequestSchema, ListMarketsResponseSchema, MarketSchema } from '../z/markets';
+import { ListMarketsParamsSchema, MarketSchema } from '../z/markets';
 import { TagSchema } from '../z/tags';
 
 export class MarketsClient {
@@ -36,25 +36,20 @@ export class MarketsClient {
    * @param params.category - Filter by category
    * @param params.tags - Filter by tags (array of tag IDs or slugs)
    * 
-   * @returns Promise<ListMarketsResponse> - Paginated list of markets with normalized data
+   * @returns Promise<Market[]> - Array of markets with normalized data
    * @throws {Error} When the API request fails or returns invalid data
    * 
    * @see {@link https://docs.polymarket.com/api-reference/markets/list-markets} - API Documentation
    */
-  async list(params?: ListMarketsRequest): Promise<ListMarketsResponse> {
-    const validatedParams = params ? ListMarketsRequestSchema.parse(params) : {};
+  async list(params?: ListMarketsParams): Promise<Market[]> {
+    const validatedParams = params ? ListMarketsParamsSchema.parse(params) : {};
     const queryParams = buildOffsetParams(validatedParams);
     try {
       const response = await this.http.get('/markets', { params: queryParams });
-      const validatedData = ListMarketsResponseSchema.parse(response.data);
+      const validatedData = MarketSchema.array().parse(response.data);
 
       // Normalize JSON-encoded arrays in market data
-      const normalizedData = {
-        ...validatedData,
-        data: validatedData.data.map((market) => this.normalizeMarket(market)),
-      };
-
-      return normalizedData;
+      return validatedData.map((market) => this.normalizeMarket(market));
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Failed to list markets: ${error.message}`);

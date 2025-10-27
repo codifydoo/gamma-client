@@ -1,16 +1,14 @@
 import { AxiosInstance } from 'axios';
 import {
-  ListTagsRequest,
-  ListTagsResponse,
+  ListTagsParams,
   RelatedTag,
   Tag
 } from '../types/tags';
 import { buildOffsetParams } from '../util/pagination';
 import {
-  GetRelatedTagsRequestSchema,
   GetTagRelationshipsRequestSchema,
-  ListTagsRequestSchema,
-  ListTagsResponseSchema,
+  GetRelatedTagsRequestSchema,
+  ListTagsParamsSchema,
   RelatedTagSchema,
   TagSchema
 } from '../z/tags';
@@ -49,17 +47,17 @@ export class TagsClient {
    * @param params.category - Filter by category (e.g., 'politics', 'sports')
    * @param params.search - Search term to filter tags by name
    * 
-   * @returns Promise<ListTagsResponse> - Paginated list of tags
+   * @returns Promise<Tag[]> - Array of tags
    * @throws {Error} When the API request fails or returns invalid data
    * 
    * @see {@link https://docs.polymarket.com/api-reference/tags/list-tags} - API Documentation
    */
-  async list(params?: ListTagsRequest): Promise<ListTagsResponse> {
-    const validatedParams = params ? ListTagsRequestSchema.parse(params) : {};
+  async list(params?: ListTagsParams): Promise<Tag[]> {
+    const validatedParams = params ? ListTagsParamsSchema.parse(params) : {};
     const queryParams = buildOffsetParams(validatedParams);
             try {
       const response = await this.http.get('/tags', { params: queryParams });
-      const validatedData = ListTagsResponseSchema.parse(response.data);
+      const validatedData = TagSchema.array().parse(response.data);
       
             return validatedData;
     } catch (error) {

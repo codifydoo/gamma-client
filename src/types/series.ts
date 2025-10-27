@@ -2,71 +2,85 @@
  * Series endpoint types for Polymarket Gamma API
  */
 
-import type { ImageOptimization } from './common.js';
+import type { Category, Collection, Chat } from './common.js';
+import type { Event } from './events.js';
+import type { Tag } from './tags.js';
 
-
-export interface ListSeriesRequest {
+export interface ListSeriesParams {
   limit?: number;
   offset?: number;
   order?: string;
   ascending?: boolean;
-  active?: boolean;
+  slug?: string[];
+  categories_ids?: number[];
+  categories_labels?: string[];
   closed?: boolean;
-  archived?: boolean;
-  new?: boolean;
-  featured?: boolean;
-  restricted?: boolean;
-  isTemplate?: boolean;
-  tags?: string[];
-  publishedAt?: string;
-  createdBy?: string;
-  updatedBy?: string;
-  createdAt?: string;
-  updatedAt?: string;
-  commentsEnabled?: boolean;
+  include_chat?: boolean;
+  recurrence?: string;
 }
 
+export interface GetSeriesByIdParams {
+  id: number;
+  include_chat?: boolean;
+}
+
+/**
+ * A series groups multiple events and markets, often representing a
+ * tournament or season.  Series share many fields with events but
+ * include their own unique attributes.
+ */
 export interface Series {
   id: string;
-  ticker: string | null;
-  slug: string | null;
-  title: string | null;
-  subtitle: string | null;
-  collectionType: string | null;
-  description: string | null;
-  tags: string | null;
-  image: string | null;
-  icon: string | null;
-  headerImage: string | null;
-  layout: string | null;
-  active: boolean | null;
-  closed: boolean | null;
-  archived: boolean | null;
-  new: boolean | null;
-  featured: boolean | null;
-  restricted: boolean | null;
-  isTemplate: boolean | null;
-  templateVariables: string | null;
-  publishedAt: string | null;
-  createdBy: string | null;
-  updatedBy: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
-  commentsEnabled: boolean | null;
-  imageOptimized: ImageOptimization | null;
-  iconOptimized: ImageOptimization | null;
-  headerImageOptimized: ImageOptimization | null;
+  ticker?: string | null | undefined;
+  slug?: string | null | undefined;
+  title?: string | null | undefined;
+  subtitle?: string | null | undefined;
+  seriesType?: string | null | undefined;
+  recurrence?: string | null | undefined;
+  description?: string | null | undefined;
+  image?: string | null | undefined;
+  icon?: string | null | undefined;
+  layout?: string | null | undefined;
+  active?: boolean | null | undefined;
+  closed?: boolean | null | undefined;
+  archived?: boolean | null | undefined;
+  new?: boolean | null | undefined;
+  featured?: boolean | null | undefined;
+  restricted?: boolean | null | undefined;
+  isTemplate?: boolean | null | undefined;
+  templateVariables?: boolean | null | undefined;
+  publishedAt?: string | null | undefined;
+  createdBy?: string | null | undefined;
+  updatedBy?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  updatedAt?: string | null | undefined;
+  commentsEnabled?: boolean | null | undefined;
+  competitive?: string | null | undefined;
+  volume24hr?: number | null | undefined;
+  volume?: number | null | undefined;
+  liquidity?: number | null | undefined;
+  startDate?: string | null | undefined;
+  pythTokenID?: string | null | undefined;
+  cgAssetName?: string | null | undefined;
+  score?: number | null | undefined;
+  events?: Event[] | undefined;
+  collections?: Collection[] | undefined;
+  categories?: Category[] | undefined;
+  tags?: Tag[] | undefined;
+  commentCount?: number | null | undefined;
+  chats?: Chat[] | undefined;
 }
+
+/**
+ * Summarized series information returned by excluded endpoints.  The
+ * series summary includes only high level data such as title, slug and
+ * aggregated event dates.
+ */
+export interface ListSeriesRequest extends ListSeriesParams {}
 
 export interface ListSeriesResponse {
   data: Series[];
-}
-
-export interface GetSeriesByIdRequest {
-  id: number;
-  include_template?: boolean;
-}
-
-export interface GetSeriesByIdResponse {
-  data: Series;
+  total: number;
+  limit: number;
+  offset: number;
 }

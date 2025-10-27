@@ -13,7 +13,7 @@ describe('MarketsClient', () => {
 
   describe('list', () => {
     it('should call markets endpoint', async () => {
-      const mockResponse = { data: [], total: 0, limit: 10, offset: 0, hasMore: false };
+      const mockResponse = [];
       mockAxios.get.mockResolvedValue(createMockAxiosResponse(mockResponse));
 
       await marketsClient.list();
@@ -26,7 +26,9 @@ describe('MarketsClient', () => {
     it('should call market by ID endpoint', async () => {
       const mockResponse = {
         id: '1',
-        title: 'Test Market',
+        conditionId: 'condition123',
+        marketMakerAddress: '0x1234567890abcdef',
+        question: 'Test Market',
         ticker: null,
         slug: null,
         subtitle: null,
@@ -58,9 +60,6 @@ describe('MarketsClient', () => {
         createdAt: null,
         updatedAt: null,
         commentsEnabled: null,
-        imageOptimized: null,
-        iconOptimized: null,
-        headerImageOptimized: null,
         tags: [],
         commentCount: null,
         chats: [],
