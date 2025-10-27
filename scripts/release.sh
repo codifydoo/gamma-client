@@ -37,15 +37,15 @@ git pull origin main
 
 # Run validation checks
 echo "🔍 Running validation checks..."
-npm run build
-npm run test
-npm run typecheck
-npm run lint
-npm run verify-build
+pnpm run build
+pnpm run test
+pnpm run typecheck
+pnpm run lint
+pnpm run verify-build
 
 # Update version
 echo "📦 Updating version..."
-NEW_VERSION=$(npm version $VERSION_TYPE --no-git-tag-version)
+NEW_VERSION=$(pnpm version $VERSION_TYPE --no-git-tag-version)
 echo "✅ Version updated to $NEW_VERSION"
 
 # Commit version change
