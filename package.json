@@ -66,8 +66,8 @@
     "url": "https://github.com/codifydoo/gamma-client/issues"
   },
   "funding": {
-    "type": "individual",
-    "url": "https://paypal.me/davor.hkr"
+    "type": "paypal",
+    "url": "https://paypal.me/DavorSantic"
   },
   "dependencies": {
     "axios": "^1.6.0",
