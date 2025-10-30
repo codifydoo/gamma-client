@@ -1,0 +1,85 @@
+name: Release on main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    name: Publish to npm (patch default)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Tests
+        run: pnpm run test
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Determine release bump
+        id: bump
+        shell: bash
+        run: |
+          # Default to patch; allow override via commit message flags [minor] or [major]
+          BUMP="patch"
+          COMMITS=$(git log -1 --pretty=%B)
+          if echo "$COMMITS" | grep -qi "\[major\]"; then BUMP="major"; fi
+          if echo "$COMMITS" | grep -qi "\[minor\]"; then BUMP="minor"; fi
+          echo "bump=$BUMP" >> $GITHUB_OUTPUT
+
+      - name: Configure git user
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump version and create tag
+        id: bump_version
+        env:
+          BUMP: ${{ steps.bump.outputs.bump }}
+        run: |
+          NEW_VERSION=$(pnpm version "$BUMP" --no-git-tag-version)
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          git add package.json
+          git commit -m "chore: release $NEW_VERSION"
+          git tag "v$NEW_VERSION"
+          git push origin HEAD:main --follow-tags
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          pnpm publish --access public --no-git-checks
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.bump_version.outputs.version }}
+          generate_release_notes: true
+
+
