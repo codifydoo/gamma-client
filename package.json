@@ -40,7 +40,7 @@
     "validate-release": "tsx scripts/validate-release.ts",
     "release:dry-run": "npm run prepublishOnly && npm publish --dry-run",
     "prepublishOnly": "echo 'Validation already completed'",
-    "release": "npm run prepublishOnly && npm publish",
+    "release": "pnpm run prepublishOnly && pnpm publish --access public",
     "release:patch": "./scripts/release.sh patch",
     "release:minor": "./scripts/release.sh minor",
     "release:major": "./scripts/release.sh major"
