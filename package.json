@@ -1,6 +1,6 @@
 {
   "name": "@codifydoo/gamma-client",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "TypeScript client library for Polymarket Gamma API (read-only market data)",
   "type": "module",
   "main": "./dist/index.js",
